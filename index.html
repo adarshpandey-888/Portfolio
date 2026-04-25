@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adarsh Pandey – Designer · Developer · Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c0c10;--surface:#f5f3ef;--mid:#7a7875;--accent:#5b3cf5;--accent2:#ff4d6d;
+  --white:#ffffff;--card:#ffffff;--border:rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--surface);color:var(--ink);overflow-x:hidden}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--ink)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--mid);text-decoration:none;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:12px;font-weight:600;padding:9px 20px;border-radius:6px;background:var(--ink);color:var(--white);cursor:pointer;text-decoration:none;letter-spacing:.5px;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 300px;min-height:520px;padding:0 48px;max-width:1200px;margin:0 auto}
+.hero-left{padding:56px 0;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);background:rgba(91,60,245,0.08);padding:5px 14px;border-radius:20px;width:fit-content}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:96px;line-height:.92;letter-spacing:1px;color:var(--ink)}
+.hero-name span{color:var(--accent)}
+.hero-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:440px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.btn-primary{font-size:13px;font-weight:600;padding:13px 28px;border-radius:8px;background:var(--accent);color:var(--white);cursor:pointer;text-decoration:none;border:none;transition:transform .15s,opacity .15s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-outline{font-size:13px;font-weight:500;padding:13px 28px;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;border:1.5px solid rgba(0,0,0,0.15);transition:border-color .2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:rgba(0,0,0,0.35)}
+.hero-stats{display:flex;gap:36px;margin-top:8px;padding-top:24px;border-top:1px solid var(--border)}
+.hstat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:var(--ink)}
+.hstat-label{font-size:11px;color:var(--mid);margin-top:3px}
+
+.hero-right{display:flex;align-items:center;justify-content:center;padding:40px 0 40px 40px}
+.hero-card{background:var(--ink);border-radius:24px;padding:28px;width:256px;display:flex;flex-direction:column;gap:18px}
+.hc-avatar{width:68px;height:68px;border-radius:18px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:1px}
+.hc-name{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--white);letter-spacing:1px;line-height:1.1}
+.hc-role{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:.5px;margin-top:3px}
+.hc-divider{height:1px;background:rgba(255,255,255,0.08)}
+.hc-skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hc-skill-row:last-child{margin-bottom:0}
+.hc-skill-row span:first-child{font-size:11px;color:rgba(255,255,255,0.5);min-width:44px}
+.hc-bar{flex:1;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin:0 10px;overflow:hidden}
+.hc-fill{height:100%;border-radius:2px;background:var(--accent);width:0;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.hc-pct{font-size:11px;color:rgba(255,255,255,0.35);min-width:28px;text-align:right}
+.hc-badges{display:flex;flex-wrap:wrap;gap:6px}
+.hc-badge{font-size:10px;padding:3px 9px;border-radius:5px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45)}
+
+/* SECTIONS */
+.section{padding:64px 48px;max-width:1200px;margin:0 auto}
+.full-section{padding:64px 48px;background:var(--card)}
+.full-section .inner{max-width:1200px;margin:0 auto}
+.section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.section-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(0,0,0,0.055);line-height:1}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;color:var(--ink)}
+.section-divider{flex:1;height:1px;background:var(--border);margin-left:16px;align-self:center}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.proj-card{background:var(--card);border-radius:20px;border:1px solid var(--border);overflow:hidden;cursor:default;transition:transform .25s,box-shadow .25s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.09)}
+.proj-top{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.proj-top.p1{background:#f0edff}
+.proj-top.p2{background:#fff0f3}
+.proj-top.p3{background:#edfff8}
+.proj-icon{font-size:52px}
+.proj-body{padding:20px}
+.proj-badge{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.proj-name{font-size:15px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:8px}
+.proj-desc{font-size:13px;color:var(--mid);line-height:1.65;margin-bottom:12px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.proj-tag{font-size:11px;padding:3px 9px;border-radius:5px;background:var(--surface);color:var(--mid);border:1px solid var(--border)}
+
+/* SKILLS */
+.skills-block{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.skills-col h3{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:20px}
+.skill-row{margin-bottom:16px}
+.skill-meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-meta span:first-child{font-size:14px;font-weight:500;color:var(--ink)}
+.skill-meta span:last-child{font-size:12px;color:var(--mid)}
+.sbar{height:4px;background:rgba(0,0,0,0.06);border-radius:4px;overflow:hidden}
+.sfill{height:100%;border-radius:4px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.sfill.a{background:var(--accent)}
+.sfill.b{background:var(--accent2)}
+.pills-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.skill-pill{font-size:13px;font-weight:500;padding:6px 16px;border-radius:20px;background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+
+/* AWARDS */
+.awards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.award-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.award-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.award-icon-wrap{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.award-icon-wrap.gold{background:#fff8e1}
+.award-icon-wrap.blue{background:#f0edff}
+.award-icon-wrap.teal{background:#e6fff8}
+.award-icon-wrap.red{background:#fff0f3}
+.award-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.award-desc{font-size:12px;color:var(--mid);line-height:1.5}
+
+/* EDUCATION TIMELINE */
+.edu-timeline{display:flex;flex-direction:column;max-width:560px}
+.edu-item{display:flex;gap:18px;padding-bottom:24px}
+.edu-item:last-child{padding-bottom:0}
+.edu-line-col{display:flex;flex-direction:column;align-items:center;width:14px;flex-shrink:0}
+.edu-dot2{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--accent);background:var(--card);flex-shrink:0;z-index:1}
+.edu-dot2.muted{border-color:rgba(0,0,0,0.15)}
+.edu-vline{width:1.5px;background:var(--border);flex:1;margin-top:5px}
+.edu-year{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.edu-deg{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+.edu-school{font-size:13px;color:var(--mid);margin-top:3px}
+
+/* CONTACT */
+.contact-wrap{padding:0 48px 64px;max-width:1200px;margin:0 auto}
+.contact-strip{background:var(--ink);border-radius:24px;padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.contact-left h2{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;color:var(--white);line-height:1}
+.contact-left p{font-size:14px;color:rgba(255,255,255,0.4);margin-top:6px}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px}
+.contact-link{font-size:13px;font-weight:500;padding:11px 20px;border-radius:9px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.65);text-decoration:none;transition:background .2s}
+.contact-link:hover{background:rgba(255,255,255,0.14)}
+.contact-link.cta{background:var(--accent);color:var(--white)}
+.contact-link.cta:hover{opacity:.9;background:var(--accent)}
+
+/* FOOTER */
+footer{text-align:center;padding:24px;font-size:12px;color:rgba(0,0,0,0.25)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:0 24px}
+  .hero-right{display:none}
+  .hero-name{font-size:72px}
+  .section{padding:48px 24px}
+  .full-section{padding:48px 24px}
+  .skills-block{grid-template-columns:1fr}
+  .contact-wrap{padding:0 24px 48px}
+  .contact-strip{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">AP<span>.</span></div>
+  <div class="nav-links">
+    <a href="#projects">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#awards">Awards</a>
+    <a href="#education">Education</a>
+  </div>
+  <a class="nav-cta" href="#contact">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<div style="background:var(--surface)">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><div class="hero-dot"></div>Available for opportunities</div>
+      <div class="hero-name">Adarsh<br><span>Pandey</span></div>
+      <div class="hero-sub">Designer. Developer. Creator. — I craft experiences where pixels meet purpose, code meets craft, and AI meets imagination.</div>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects">View my work</a>
+        <a class="btn-outline" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-num">3+</div><div class="hstat-label">Award-winning projects</div></div>
+        <div><div class="hstat-num">10+</div><div class="hstat-label">Certifications</div></div>
+        <div><div class="hstat-num">2×</div><div class="hstat-label">SIH semi-finalist</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-avatar">AP</div>
+        <div>
+          <div class="hc-name">Adarsh<br>Pandey</div>
+          <div class="hc-role">BCA · 2nd Year · WCTM</div>
+        </div>
+        <div class="hc-divider"></div>
+        <div>
+          <div class="hc-skill-row"><span>UI / UX</span><div class="hc-bar"><div class="hc-fill" data-w="95"></div></div><span class="hc-pct">95%</span></div>
+          <div class="hc-skill-row"><span>Gen AI</span><div class="hc-bar"><div class="hc-fill" data-w="92"></div></div><span class="hc-pct">92%</span></div>
+          <div class="hc-skill-row"><span>Dev</span><div class="hc-bar"><div class="hc-fill" data-w="85"></div></div><span class="hc-pct">85%</span></div>
+        </div>
+        <div class="hc-divider"></div>
+        <div class="hc-badges">
+          <span class="hc-badge">Figma</span><span class="hc-badge">MERN</span><span class="hc-badge">Python</span><span class="hc-badge">Gen AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">Featured work</div>
+    <div class="section-divider"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-top p1"><span class="proj-icon">⛑️</span></div>
+      <div class="proj-body">
+        <div class="proj-badge">IoT · Hardware</div>
+        <div class="proj-name">Anti-Accident Smart Helmet</div>
+        <div class="proj-desc">Eye-sensor drowsiness detection with real-time safety alerts. Designed hardware + full UX end-to-end. District medalist at science exhibition.</div>
+        <div class="proj-tags"><span class="proj-tag">IoT</span><span class="proj-tag">Safety UX</span><span class="proj-tag">Embedded Systems</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top p2"><span class="proj-icon">🗺️</span></div>
+      <div class="proj-body">
+        <div class="proj-badge">AR · Mobile</div>
+        <div class="proj-name">Invisible Utility Mapping</div>
+        <div class="proj-desc">AR application visualising underground utilities before excavation — preventing workplace accidents. Designed the full XR interaction flow. Smart India Hackathon 2× finalist.</div>
+        <div class="proj-tags"><span class="proj-tag">AR / XR</span><span class="proj-tag">UI/UX</span><span class="proj-tag">Mobile Dev</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top p3"><span class="proj-icon">🌿</span></div>
+      <div class="proj-body">
+        <div class="proj-badge">Product · Branding</div>
+        <div class="proj-name">Natural Loofah — Innovide 2.0</div>
+        <div class="proj-desc">Eco-friendly product design + brand identity + presentation design. Won Gold Trophy among all college entries at Innovide 2.0.</div>
+        <div class="proj-tags"><span class="proj-tag">Product Design</span><span class="proj-tag">Branding</span><span class="proj-tag">Sustainability</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="full-section" id="skills">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Skills &amp; tools</div>
+      <div class="section-divider"></div>
+    </div>
+    <div class="skills-block">
+      <div class="skills-col">
+        <h3>Design &amp; creative</h3>
+        <div class="skill-row"><div class="skill-meta"><span>UI / UX – Figma</span><span>95%</span></div><div class="sbar"><div class="sfill a" data-w="95"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>Motion graphics</span><span>90%</span></div><div class="sbar"><div class="sfill a" data-w="90"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>Gen AI editing</span><span>92%</span></div><div class="sbar"><div class="sfill a" data-w="92"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>Photography &amp; video</span><span>85%</span></div><div class="sbar"><div class="sfill a" data-w="85"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>HTML5 / CSS3 / SCSS</span><span>88%</span></div><div class="sbar"><div class="sfill a" data-w="88"></div></div></div>
+      </div>
+      <div class="skills-col">
+        <h3>Development</h3>
+        <div class="skill-row"><div class="skill-meta"><span>Python</span><span>82%</span></div><div class="sbar"><div class="sfill b" data-w="82"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>JavaScript / Node.js</span><span>80%</span></div><div class="sbar"><div class="sfill b" data-w="80"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>SQL / MySQL / MongoDB</span><span>78%</span></div><div class="sbar"><div class="sfill b" data-w="78"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>C / C++</span><span>75%</span></div><div class="sbar"><div class="sfill b" data-w="75"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>MERN Stack</span><span>76%</span></div><div class="sbar"><div class="sfill b" data-w="76"></div></div></div>
+      </div>
+    </div>
+    <div style="margin-top:36px">
+      <h3 style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:14px">All tools</h3>
+      <div class="pills-wrap">
+        <span class="skill-pill">Figma</span><span class="skill-pill">Adobe Suite</span><span class="skill-pill">NVIDIA Gen AI</span><span class="skill-pill">Python</span><span class="skill-pill">Node.js</span><span class="skill-pill">MongoDB</span><span class="skill-pill">MySQL</span><span class="skill-pill">React</span><span class="skill-pill">C / C++</span><span class="skill-pill">Java</span><span class="skill-pill">Motion Graphics</span><span class="skill-pill">Premiere Pro</span><span class="skill-pill">Photography</span><span class="skill-pill">AR / XR Design</span><span class="skill-pill">Prompt Engineering</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWARDS -->
+<section class="section" id="awards">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">Awards &amp; recognition</div>
+    <div class="section-divider"></div>
+  </div>
+  <div class="awards-row">
+    <div class="award-card"><div class="award-icon-wrap gold">🏆</div><div class="award-title">Gold Trophy – Innovide 2.0</div><div class="award-desc">Natural product innovation, college-wide competition</div></div>
+    <div class="award-card"><div class="award-icon-wrap blue">🥇</div><div class="award-title">1st Place – Brainbyte</div><div class="award-desc">Fast-paced technical quiz championship</div></div>
+    <div class="award-card"><div class="award-icon-wrap teal">⚡</div><div class="award-title">2× SIH Semi-finalist</div><div class="award-desc">Smart India Hackathon, national level</div></div>
+    <div class="award-card"><div class="award-icon-wrap red">🎖️</div><div class="award-title">District Medalist</div><div class="award-desc">Science exhibition – Smart Helmet project</div></div>
+    <div class="award-card"><div class="award-icon-wrap gold">📜</div><div class="award-title">10+ Certifications</div><div class="award-desc">NVIDIA, HP, Apple, Skilztect &amp; more</div></div>
+    <div class="award-card"><div class="award-icon-wrap blue">🎓</div><div class="award-title">CUET 2024</div><div class="award-desc">Good rank in national entrance exam</div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<div class="full-section" id="education">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">Education</div>
+      <div class="section-divider"></div>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-line-col"><div class="edu-dot2"></div><div class="edu-vline"></div></div>
+        <div><div class="edu-year">2024 – Present</div><div class="edu-deg">Bachelor of Computer Applications (BCA)</div><div class="edu-school">World College of Technology &amp; Management · 2nd Year</div></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-line-col"><div class="edu-dot2"></div><div class="edu-vline"></div></div>
+        <div><div class="edu-year">Completed</div><div class="edu-deg">ADCA – Advanced Diploma in Computer &amp; Accounting Management</div><div class="edu-school">1-year professional diploma program</div></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-line-col"><div class="edu-dot2"></div><div class="edu-vline"></div></div>
+        <div><div class="edu-year">2023</div><div class="edu-deg">Class XII – Science Stream</div><div class="edu-school">Govt. Senior Model Science School</div></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-line-col"><div class="edu-dot2 muted"></div></div>
+        <div><div class="edu-year">2021</div><div class="edu-deg">Class X</div><div class="edu-school">Guru Dronacharya Sr. Sec. School</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="padding:64px 0 0">
+  <div class="contact-wrap">
+    <div class="contact-strip">
+      <div class="contact-left">
+        <h2>Let's build something great.</h2>
+        <p>Open to internships, freelance &amp; full-time opportunities.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link cta" href="mailto:aadarshpandey202@gmail.com">Email me</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/adarsh-pandey-5b5aba337" target="_blank">LinkedIn</a>
+        <a class="contact-link" href="https://github.com/adarshpandey-888" target="_blank">GitHub</a>
+        <a class="contact-link" href="tel:9873015713">📞 9873015713</a>
+        <a class="contact-link" href="tel:8595566866">📞 8595566866</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Designed &amp; built by Adarsh Pandey &nbsp;·&nbsp; aadarshpandey202@gmail.com</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.hc-fill, .sfill').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.hero-card, .full-section .inner, .section').forEach(el => observer.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.hc-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  }, 500);
+</script>
+</body>
+</html>
